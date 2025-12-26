@@ -3,12 +3,18 @@ package banking;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
+/**
+ * Bank class acts as the entry point of the application.
+ * Handles user interaction via console.
+ */
 public class Bank {
 
+    // BufferedReader for fast console input
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
     public static void main(String[] args) {
 
+        // Main menu loop
         while (true) {
             try {
                 System.out.println("\n===== MINI BANK =====");
@@ -23,18 +29,22 @@ public class Bank {
                     case 1 -> create();
                     case 2 -> login();
                     case 3 -> {
-                        System.out.println("👋 Thank you for banking!");
+                        System.out.println("Thank you for banking!");
                         System.exit(0);
                     }
                     default -> System.out.println("Invalid option!");
                 }
 
             } catch (Exception e) {
+                // Handles invalid numeric input
                 System.out.println("Invalid input!");
             }
         }
     }
 
+    /**
+     * Handles new account creation.
+     */
     static void create() throws Exception {
         System.out.print("Enter username: ");
         String name = br.readLine();
@@ -45,6 +55,9 @@ public class Bank {
         BankManagement.createAccount(name, pass);
     }
 
+    /**
+     * Handles login flow.
+     */
     static void login() throws Exception {
         System.out.print("Username: ");
         String name = br.readLine();
@@ -53,13 +66,16 @@ public class Bank {
         int pass = Integer.parseInt(br.readLine());
 
         if (BankManagement.login(name, pass)) {
-            System.out.println("🎉 Login successful!");
+            System.out.println("Login successful!");
             dashboard(name);
         } else {
-            System.out.println("❌ Invalid credentials!");
+            System.out.println("Invalid credentials!");
         }
     }
 
+    /**
+     * Dashboard shown after successful login.
+     */
     static void dashboard(String user) throws Exception {
         while (true) {
             System.out.println("\n--- Dashboard ---");
@@ -82,7 +98,7 @@ public class Bank {
                 }
 
                 case 3 -> {
-                    System.out.println("🔒 Logged out.");
+                    System.out.println("Logged out.");
                     return;
                 }
             }
